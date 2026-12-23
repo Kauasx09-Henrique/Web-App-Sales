@@ -1,0 +1,72 @@
+/* Moldura do celular. --w controla o tamanho. */
+.phone {
+  --w: 280px;
+  position: relative; flex: none; width: var(--w); aspect-ratio: 414 / 868;
+  padding: calc(var(--w) * .03); border-radius: calc(var(--w) * .16);
+  background: linear-gradient(145deg, #2c2c2c, #111 40%, #1d1d1d);
+  box-shadow: 0 50px 120px -20px rgba(0, 0, 0, .8), 0 0 0 1px #333, inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.phone-screen {
+  position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate;
+  border-radius: calc(var(--w) * .13); background: #0a0a0a;
+}
+.phone-screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone-island {
+  position: absolute; left: 50%; top: 1.4%; width: 29%; height: 3.8%; translate: -50% 0;
+  border-radius: 99px; background: #000; z-index: 10;
+}
+
+/* telas que trocam com fade (Como funciona) */
+.phone-screen > .fade-scr { opacity: 0; transform: scale(1.05); transition: opacity .6s, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.phone-screen > .fade-scr.on { opacity: 1; transform: none; }
+
+/* telas que deslizam (celular do topo) */
+.scr {
+  position: absolute; inset: 0; overflow: hidden; background: #0a0a0a; z-index: 1;
+  transform: translate3d(100%, 0, 0); transition: transform .65s cubic-bezier(.65, 0, .35, 1);
+  will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+/* sombra da tela que sai (sem filter, que deixa a tela preta no Safari) */
+.scr::after {
+  content: ''; position: absolute; inset: 0; z-index: 4; background: #000;
+  opacity: 0; transition: opacity .65s; pointer-events: none;
+}
+.scr.next { transition: none; visibility: hidden; }
+.scr.on { transform: translate3d(0, 0, 0); z-index: 3; }
+.scr.off { transform: translate3d(-25%, 0, 0); z-index: 2; }
+.scr.off::after { opacity: .6; }
+.scr > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.scr > img.tall { height: auto; transition: transform 2s cubic-bezier(.65, 0, .35, 1); }
+.scr > img.tall.scrolled { transform: translateY(-23.4%); }
+.scr > img.scr-tab { left: 4.1%; top: 89.6%; width: 91.8%; height: auto; }
+.scr-fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 17.8%;
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0), rgba(10, 10, 10, .85) 55%, #0a0a0a);
+}
+
+/* toque do dedo */
+.tap {
+  position: absolute; z-index: 6; width: 18%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .45); pointer-events: none;
+  animation: tap .65s ease-out forwards;
+}
+.tap::after {
+  content: ''; position: absolute; inset: 30%; border-radius: 50%;
+  background: rgba(150, 150, 150, .8); border: 2px solid #fff;
+}
+@keyframes tap {
+  0% { transform: scale(.4); opacity: 0; }
+  25% { transform: scale(.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.demo { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.demo-caption {
+  display: flex; align-items: center; gap: 12px; padding: 7px 18px 7px 7px; border-radius: 99px;
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: 14px;
+}
+.demo-step {
+  padding: 3px 10px; border-radius: 99px; background: #fff; color: #0a0a0a;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.demo-label { animation: fadeup .5s both; }
